@@ -1,0 +1,23 @@
+{
+  "name": "Liu Tse Wei",
+  "title": "Data Scientist",
+  "photo": "/images/profile.webp",
+  "bio": "Data Scientist with 5+ years of experience across AI, computer vision, and business intelligence analysis. Proven track record in delivering performance dashboards, RAG-based chatbots, and experimental A/B test designs within fast-paced environments.",
+  
+  "resumeUrl": "resume/Jerry_Liu_Resume.pdf",
+
+  "socialLinks": [
+    {
+      "platform": "GitHub",
+      "url": "https://github.com/Jerry-Tse"
+    },
+    {
+      "platform": "LinkedIn",
+      "url": "https://linkedin.com/in/liutsewei"
+    },
+    {
+      "platform": "Email",
+      "url": "liutsewei@gmail.com"
+    }
+  ]
+}

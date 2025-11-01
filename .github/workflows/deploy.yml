@@ -1,0 +1,57 @@
+# deploy.yml
+
+name: Deploy React App to GitHub Pages
+
+# 觸發時機：當你 push 程式碼到 main 分支時
+on:
+  push:
+    branches:
+      - main  # 或是 master，根據你的分支名稱
+
+# 允許此 workflow 建立一個 GitHub Pages 的部署
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+jobs:
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
+      # 1. 取得你的原始碼
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      # 2. 設定 Node.js 環境
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20 # 你可以根據需求調整 Node.js 版本
+          cache: 'npm'
+
+      # 3. 安裝依賴套件
+      - name: Install dependencies
+        run: npm install
+
+      # 4. 建置專案
+      # 這會使用你 vite.config.js 的 'base' 設定來打包
+      - name: Build
+        run: npm run build
+
+      # 5. 設定 GitHub Pages
+      - name: Setup Pages
+        uses: actions/configure-pages@v5
+
+      # 6. 將建置好的 'dist' 資料夾上傳
+      - name: Upload artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: './dist' # Vite 預設的建置輸出資料夾
+
+      # 7. 部署到 GitHub Pages
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
